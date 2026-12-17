@@ -2,7 +2,14 @@
 
 A small voltmeter for a 12 V car battery, built on an ESP32 and a 240×240 round GC9A01 display. It reads the voltage with a cheap 0–25 V sensor module, shows it as a big number, keeps track of min and max, and draws the last 60 seconds as a scrolling graph.
 
-![Voltmeter preview](voltmeter_preview.png)
+<p align="center"><img src="images/screen_normal.png" alt="Voltmeter showing 14.7 V while charging" width="360"></p>
+
+| Welcome | Normal | Warning | Sensor error |
+|:---:|:---:|:---:|:---:|
+| <img src="images/screen_welcome.png" width="180"> | <img src="images/screen_normal.png" width="180"> | <img src="images/screen_warning.png" width="180"> | <img src="images/screen_error.png" width="180"> |
+| Startup animation | Engine started, charging at 14.7 V | Overvoltage above 15.2 V, ring blinks red | No voltage on the sensor pin |
+
+*These pictures are rendered by running the sketch's own display code on a computer, so they show exactly what the round screen draws.*
 
 > **About the code:** All the code in this project was written by AI. It has been tested and works on real hardware.
 
@@ -312,5 +319,5 @@ The ESP32 can only read a little over 3 V on the pin, so readings above about 15
 |---|---|
 | `car_voltmeter_lvgl/car_voltmeter_lvgl.ino` | The sketch (display UI and voltage measurement) |
 | `lv_conf.h` | LVGL settings, copy it into your Arduino `libraries` folder |
-| `voltmeter_preview.png` | Picture of the display |
+| `images/` | Pictures of the display screens |
 | `README.md` | This guide |
